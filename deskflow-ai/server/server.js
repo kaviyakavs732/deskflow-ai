@@ -10,11 +10,8 @@ const app = express();
 
 // CORS: Allow both Vite frontend ports
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "http://localhost:5174",
-    "http://localhost:5175"
-  ]
+  origin: ["http://localhost:5173", "https://deskflow-ai-1.onrender.com", "https://deskflow-ai.vercel.app"],
+  credentials: true
 }));
 
 app.use(express.json());
