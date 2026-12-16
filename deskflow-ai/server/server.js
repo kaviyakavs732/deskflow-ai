@@ -1,4 +1,3 @@
-
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
@@ -8,11 +7,8 @@ dotenv.config();
 
 const app = express();
 
-// CORS: Allow both Vite frontend ports
-app.use(cors({
-  origin: ["http://localhost:5173", "https://deskflow-ai-1.onrender.com", "https://deskflow-ai.vercel.app"],
-  credentials: true
-}));
+// CORS: Allow ALL origins - Vercel, localhost ellam work aagum
+app.use(cors());
 
 app.use(express.json());
 
@@ -43,7 +39,6 @@ const schema = new mongoose.Schema({
 
   suggestedReply: String
 
-  
 }, { timestamps: true });
 
 const Ticket = mongoose.model("Ticket", schema);
@@ -257,7 +252,7 @@ app.patch("/api/tickets/:id", async (req, res) => {
       ["Open", "In Progress", "Resolved"]
         .includes(req.body.status)
     ) {
-      update.status = req.body.status;
+      update.status = status;
     }
 
     if (
