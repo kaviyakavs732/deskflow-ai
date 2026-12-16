@@ -243,7 +243,7 @@ app.post("/api/tickets", async (req, res) => {
   }
 });
 
-// Update ticket
+// Update ticket - FIXED
 app.patch("/api/tickets/:id", async (req, res) => {
   try {
     const update = {};
@@ -252,7 +252,7 @@ app.patch("/api/tickets/:id", async (req, res) => {
       ["Open", "In Progress", "Resolved"]
         .includes(req.body.status)
     ) {
-      update.status = status;
+      update.status = req.body.status;
     }
 
     if (
