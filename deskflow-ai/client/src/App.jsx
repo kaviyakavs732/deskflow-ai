@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -15,13 +14,23 @@ import {
   Clock
 } from "lucide-react";
 
-const API = `${import.meta.env.VITE_API_URL}/api`;
+// FIX 1: Vercel la env var illana kooda Render URL-a use pannum
+const API = `${import.meta.env.VITE_API_URL || "https://deskflow-ai-1.onrender.com"}/api`;
+
 const blank = {
   customerName: "",
   email: "",
   subject: "",
   description: ""
 };
+
+// FIX 2: Time paathu greeting maarum
+function getGreeting() {
+  const hour = new Date().getHours();
+  if (hour < 12) return "Good morning 👋";
+  if (hour < 17) return "Good afternoon 👋";
+  return "Good evening 👋";
+}
 
 export default function App() {
   const [tickets, setTickets] = useState([]);
@@ -206,7 +215,7 @@ export default function App() {
               WORKSPACE / OVERVIEW
             </div>
 
-            <h1>Good morning 👋</h1>
+            <h1>{getGreeting()}</h1>
 
             <p className="sub">
               Here's what's happening with your support tickets.
